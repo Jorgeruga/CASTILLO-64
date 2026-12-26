@@ -2,11 +2,12 @@
    Cachea SOLO los archivos propios de la app para que abra rápido y
    funcione la pantalla de inicio. Nunca cachea APIs ni audio/vídeo:
    todo lo que no sea un archivo propio va directo a la red. */
-const CACHE = 'melodia-vacia-pwa-v3';
+const CACHE = 'melodia-vacia-pwa-v4';
 const PROPIOS = [
   './',
   'index.html',
   'app.js',
+  'tv.js',
   'style.css',
   'manifest.webmanifest',
   'icon.svg',

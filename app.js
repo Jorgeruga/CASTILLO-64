@@ -1721,9 +1721,9 @@ async function restoreBackup(text) {
 const APP_LANGS = { es: 'Español', en: 'English', ru: 'Русский' };
 const LYRICS_LANGS = { original: 'Original', es: 'Español', en: 'English', ru: 'Русский', ko: '한국어' };
 const I18N = {
-  es: { home:'Inicio y búsqueda', radio:'Radio', podcasts:'Podcasts', library:'Tus favoritos', history:'Historial', settings:'⚙ Ajustes', playlists:'Tus playlists', nothing:'Nada en reproducción', lyrics:'Letra', langTitle:'Idioma', appLang:'Idioma de la app', lyricsLang:'Idioma de letras y subtítulos', langNote:'Se guarda en este dispositivo. Las letras y subtítulos se muestran en el idioma que ofrezca la fuente; si hay versión en tu idioma preferido, se pide esa primero.', saved:'Idioma guardado' },
-  en: { home:'Home & search', radio:'Radio', podcasts:'Podcasts', library:'Your favourites', history:'History', settings:'⚙ Settings', playlists:'Your playlists', nothing:'Nothing playing', lyrics:'Lyrics', langTitle:'Language', appLang:'App language', lyricsLang:'Lyrics & subtitles language', langNote:'Saved on this device. Lyrics and subtitles are shown in the language the source offers; if a version exists in your preferred language, that one is requested first.', saved:'Language saved' },
-  ru: { home:'Главная и поиск', radio:'Радио', podcasts:'Подкасты', library:'Избранное', history:'История', settings:'⚙ Настройки', playlists:'Ваши плейлисты', nothing:'Ничего не играет', lyrics:'Текст', langTitle:'Язык', appLang:'Язык приложения', lyricsLang:'Язык текстов и субтитров', langNote:'Сохраняется на этом устройстве. Тексты и субтитры показываются на языке источника; если есть версия на выбранном языке, запрашивается она.', saved:'Язык сохранён' },
+  es: { home:'Inicio y búsqueda', radio:'Radio', podcasts:'Podcasts', tv:'TV', series:'Series coreanas', library:'Tus favoritos', history:'Historial', settings:'⚙ Ajustes', playlists:'Tus playlists', nothing:'Nada en reproducción', lyrics:'Letra', langTitle:'Idioma', appLang:'Idioma de la app', lyricsLang:'Idioma de letras y subtítulos', langNote:'Se guarda en este dispositivo. Las letras y subtítulos se muestran en el idioma que ofrezca la fuente; si hay versión en tu idioma preferido, se pide esa primero.', saved:'Idioma guardado' },
+  en: { home:'Home & search', radio:'Radio', podcasts:'Podcasts', tv:'TV', series:'Korean series', library:'Your favourites', history:'History', settings:'⚙ Settings', playlists:'Your playlists', nothing:'Nothing playing', lyrics:'Lyrics', langTitle:'Language', appLang:'App language', lyricsLang:'Lyrics & subtitles language', langNote:'Saved on this device. Lyrics and subtitles are shown in the language the source offers; if a version exists in your preferred language, that one is requested first.', saved:'Language saved' },
+  ru: { home:'Главная и поиск', radio:'Радио', podcasts:'Подкасты', tv:'ТВ', series:'Корейские сериалы', library:'Избранное', history:'История', settings:'⚙ Настройки', playlists:'Ваши плейлисты', nothing:'Ничего не играет', lyrics:'Текст', langTitle:'Язык', appLang:'Язык приложения', lyricsLang:'Язык текстов и субтитров', langNote:'Сохраняется на этом устройстве. Тексты и субтитры показываются на языке источника; если есть версия на выбранном языке, запрашивается она.', saved:'Язык сохранён' },
 };
 const appLang = () => APP_LANGS[LS.get('lang', 'es')] ? LS.get('lang', 'es') : 'es';
 const lyricsLang = () => LYRICS_LANGS[LS.get('lyricsLang', 'original')] ? LS.get('lyricsLang', 'original') : 'original';
@@ -1823,6 +1823,8 @@ function renderSettings() {
 // ---------- Rutas ----------
 const routeName = () => {
   const h = location.hash || '#/';
+  if (h.startsWith('#/tv')) return 'tv';
+  if (h.startsWith('#/series')) return 'series';
   if (h.startsWith('#/library')) return 'library';
   if (h.startsWith('#/history')) return 'history';
   if (h.startsWith('#/playlist/')) return 'playlist';
@@ -1837,6 +1839,8 @@ function renderRoute() {
   const r = routeName();
   if (r === 'library') renderLibrary();
   else if (r === 'history') renderHistory();
+  else if (r === 'tv') renderTV();
+  else if (r === 'series') renderSeries();
   else if (r === 'playlist') renderPlaylist();
   else if (r === 'settings') renderSettings();
   else if (r === 'radio') renderRadio();
