@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Melodía Vacía">
+  <meta name="description" content="Escucha música con tus propias claves gratuitas de YouTube y Jamendo. Sin claves ni datos incluidos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <title>Melodía Vacía</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/"><img src="icon.svg" alt="" width="32" height="32"><span>Melodía Vacía</span></a>
+      <nav class="nav">
+        <a href="#/" data-route="home">Inicio y búsqueda</a>
+        <a href="#/radio" data-route="radio">Radio</a>
+        <a href="#/podcasts" data-route="podcasts">Podcasts</a>
+        <a href="#/library" data-route="library">Tus favoritos</a>
+        <a href="#/history" data-route="history">Historial</a>
+        <a href="#/settings" data-route="settings">⚙ Ajustes</a>
+      </nav>
+      <div class="side-head">
+        <span>Tus playlists</span>
+        <span class="side-btns">
+          <button class="icon-btn" id="import-playlist" title="Importar playlist" aria-label="Importar playlist">📥</button>
+          <button class="icon-btn" id="new-playlist" title="Crear playlist" aria-label="Crear playlist">＋</button>
+        </span>
+      </div>
+      <div class="side-playlists" id="side-playlists"></div>
+      <div class="side-user" id="side-user"></div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <section class="lyrics" id="lyrics" aria-label="Letra de la canción" hidden>
+    <div class="lyrics-bar">
+      <div>
+        <div class="lyrics-title" id="lyrics-title"></div>
+        <div class="lyrics-artist" id="lyrics-artist"></div>
+      </div>
+      <button class="btn small" id="lyrics-close">Cerrar</button>
+    </div>
+    <div class="lyrics-body" id="lyrics-body" tabindex="0"></div>
+    <div class="lyrics-foot" id="lyrics-foot"></div>
+  </section>
+
+  <div class="yt-panel" id="yt-panel" aria-hidden="true" hidden>
+    <div class="yt-frame"><div id="yt-player"></div></div>
+  </div>
+
+  <footer class="player" id="player">
+    <div class="np">
+      <img class="np-cover" id="np-cover" alt="" hidden>
+      <div class="np-text">
+        <div class="np-title" id="np-title">Nada en reproducción</div>
+        <div class="np-artist" id="np-artist"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="buttons">
+        <button class="ctl" id="btn-prev" aria-label="Anterior">⏮</button>
+        <button class="ctl play" id="btn-play" aria-label="Reproducir o pausar">▶</button>
+        <button class="ctl" id="btn-next" aria-label="Siguiente">⏭</button>
+      </div>
+      <div class="progress">
+        <span class="time" id="t-cur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progreso">
+        <span class="time" id="t-dur">0:00</span>
+      </div>
+    </div>
+    <div class="vol">
+      <button class="btn small" id="btn-speed" title="Velocidad de reproducción" aria-label="Velocidad de reproducción" hidden>1×</button>
+      <button class="btn small" id="btn-lyrics" aria-pressed="false" title="Ver la letra">Letra</button>
+      <button class="btn small ctl2" id="btn-queue" title="Ver la cola" aria-label="Ver la cola">☰</button>
+      <button class="btn small ctl2" id="btn-repeat" aria-pressed="false" title="Repetir: no" aria-label="Repetir">🔁</button>
+      <button class="btn small ctl2" id="btn-sleep" title="Temporizador de sueño" aria-label="Temporizador de sueño">🌙</button>
+      <span aria-hidden="true">🔊</span>
+      <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volumen">
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+  <script>
+    // PWA: cachea solo los archivos propios de la app (ver sw.js).
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => { /* sin SW la app sigue funcionando */ });
+      });
+    }
+  </script>
+</body>
+</html>
