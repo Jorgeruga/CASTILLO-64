@@ -281,3 +281,44 @@ button.pcard { background: none; border: 0; padding: 0; color: inherit; text-ali
 .tv-channel .btn { flex: none; }
 .tv-note { color: var(--muted); font-size: 13px; }
 a.btn { display: inline-block; }
+
+/* Orden y ligereza */
+.tabbar, .subnav { display: none; }
+.track { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+.rec-step { background: var(--panel-2); border-radius: 12px; padding: 14px; margin-bottom: 12px; max-width: 620px; }
+.rec-step h2 { margin: 0 0 6px; font-size: 17px; }
+.rec-step p { margin: 0 0 12px; color: var(--muted); }
+.rec-step .searchbar { margin: 0; }
+
+@media (max-width: 800px) {
+  :root { --tab-h: calc(56px + env(safe-area-inset-bottom, 0px)); --mini-h: 118px; --player-h: calc(var(--mini-h) + var(--tab-h)); }
+  /* iPhone: la cabecera no queda bajo la barra de estado */
+  .app { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+  .lyrics, .sheet { padding-top: env(safe-area-inset-top, 0px); }
+  .tabbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; height: var(--tab-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px); background: #000; z-index: 20; }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; color: #a7a7a7; text-decoration: none; }
+  .tabbar a span { font-size: 19px; line-height: 1; }
+  .tabbar a b { font-size: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar a.active { color: #fff; box-shadow: inset 0 3px 0 var(--accent); }
+  .player { bottom: var(--tab-h); height: var(--mini-h); grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 40px 18px 30px; gap: 4px 10px; padding: 8px 12px; }
+  .controls { display: contents; }
+  .np { grid-column: 1; grid-row: 1; }
+  .buttons { grid-column: 2; grid-row: 1; gap: 6px; }
+  .progress { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .vol { grid-column: 1 / -1; grid-row: 3; justify-content: space-between; }
+  .vol .btn { flex: 1; padding: 4px 0; }
+
+  .nav, .side-head, .side-playlists { display: none; }
+  .brand { min-width: 0; font-size: 17px; }
+  body[data-route="mine"] .subnav { display: flex; order: 2; flex: 1 1 100%; gap: 8px; }
+  .subnav a { flex: 1; text-align: center; padding: 8px; border-radius: 8px; background: var(--panel-2); color: var(--muted); font-weight: 700; text-decoration: none; }
+  .subnav a.active { color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+  body[data-route="mine"] .side-head, body[data-route="mine"] .side-playlists { display: flex; }
+
+  .main { padding: 12px; }
+  body[data-route="home"] .main > h1, body[data-route="tv"] .main > h1 { display: none; }
+  .tv-zones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 0; margin-bottom: 8px; }
+  .tv-zones .chip { flex: 0 0 auto; }
+  .tv-globe { height: min(82vw, 44vh); }
+}

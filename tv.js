@@ -229,7 +229,8 @@ function makeGlobe(canvas, onPick) {
   let prev = 0;
   const tick = (now) => {
     if (!canvas.isConnected) { window.removeEventListener('resize', redraw); return; }
-    if (G.spin) { G.lon = ((G.lon + Math.min(now - prev, 100) * 0.006 + 540) % 360) - 180; draw(); }
+    const box = canvas.getBoundingClientRect();
+    if (G.spin && box.width && box.bottom > 0 && box.top < innerHeight && !document.hidden) { G.lon = ((G.lon + Math.min(now - prev, 100) * 0.006 + 540) % 360) - 180; draw(); }
     prev = now;
     if (G.spin) requestAnimationFrame(tick);
   };
@@ -272,7 +273,7 @@ function renderTV() {
   const zoomBtn = (label, text, f) => el('button', { type: 'button', class: 'tv-zoom-btn', 'aria-label': label, onclick: () => globe.zoomBy(f) }, text);
   $('#main').replaceChildren(el('h1', {}, 'TV'),
     el('p', { class: 'sub' }, 'Gira el globo con el dedo, amplía y toca un país. Cada canal se abre en su web oficial.'),
-    el('div', { class: 'chips' }, ...TV_VIEWS.map(([name, lat, lon, z]) => el('button', { type: 'button', class: 'chip', onclick: () => globe.look(lat, lon, z) }, name))),
+    el('div', { class: 'chips tv-zones' }, ...TV_VIEWS.map(([name, lat, lon, z]) => el('button', { type: 'button', class: 'chip', onclick: () => globe.look(lat, lon, z) }, name))),
     el('div', { class: 'tv-globe-box' }, canvas, el('div', { class: 'tv-zoom' }, zoomBtn('Ampliar', '＋', 1.5), zoomBtn('Reducir', '－', 1 / 1.5))),
     el('div', { class: 'field' }, select), panel);
   const saved = TV_BY_ID.get(LS.get('tvCountry', 'ESP')) || TV_BY_ID.get('ESP');

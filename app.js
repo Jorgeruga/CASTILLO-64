@@ -898,7 +898,10 @@ async function refreshPlaylists() {
 function renderSidebar() {
   const active = routeName();
   const act = active === 'podcast' ? 'podcasts' : active;
-  document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === act));
+  const mine = ['library', 'history', 'playlist'].includes(act);
+  document.body.dataset.route = mine ? 'mine' : act;
+  document.querySelectorAll('.nav a, .subnav a').forEach((a) => a.classList.toggle('active', a.dataset.route === act));
+  document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.route === (mine ? 'library' : act)));
   const box = $('#side-playlists');
   box.replaceChildren();
   if (!state.playlists.length) box.append(el('div', { class: 'side-empty' }, 'Aún no tienes playlists.'));
@@ -909,7 +912,8 @@ function renderSidebar() {
   const u = $('#side-user');
   u.replaceChildren(
     el('div', { class: 'who' }, state.user ? state.user.name : 'Mi biblioteca'),
-    el('button', { class: 'btn small', onclick: () => { location.hash = '#/settings'; } }, '⚙ Ajustes'));
+    el('button', { class: 'btn small rec-btn', onclick: () => { location.hash = '#/reconocer'; } }, RECO[appLang()].btn),
+    el('button', { class: 'btn small', title: T().settings, 'aria-label': T().settings, onclick: () => { location.hash = '#/settings'; } }, '⚙'));
 }
 
 // ====================================================================
@@ -1731,7 +1735,13 @@ const T = () => I18N[appLang()];
 function applyLang() {
   const t = T();
   document.documentElement.lang = appLang();
-  document.querySelectorAll('.nav a[data-route]').forEach((a) => { if (t[a.dataset.route]) a.textContent = t[a.dataset.route]; });
+  const r = RECO[appLang()];
+  document.querySelectorAll('.nav a[data-route], .subnav a[data-route]').forEach((a) => {
+    const label = a.dataset.route === 'reconocer' ? r.btn : t[a.dataset.route];
+    if (label) a.textContent = label;
+  });
+  document.querySelectorAll('.tabbar a').forEach((a) => { a.querySelector('b').textContent = r.tabs[a.dataset.route]; });
+  const rb = document.querySelector('.rec-btn'); if (rb) rb.textContent = r.btn;
   const sh = document.querySelector('.side-head span'); if (sh) sh.textContent = t.playlists;
   const np = $('#np-title'); if (np && !current()) np.textContent = t.nothing;
   const bl = $('#btn-lyrics'); if (bl) bl.textContent = t.lyrics;
@@ -1823,6 +1833,7 @@ function renderSettings() {
 // ---------- Rutas ----------
 const routeName = () => {
   const h = location.hash || '#/';
+  if (h.startsWith('#/reconocer')) return 'reconocer';
   if (h.startsWith('#/tv')) return 'tv';
   if (h.startsWith('#/series')) return 'series';
   if (h.startsWith('#/library')) return 'library';
@@ -1834,12 +1845,47 @@ const routeName = () => {
   if (h.startsWith('#/podcasts')) return 'podcasts';
   return 'home';
 };
+// Reconocer canción: la escucha la hace el sistema o Shazam; aquí se busca el resultado.
+const RECO = {
+  es: { btn: '🎤 Reconocer', title: '🎤 Reconocer canción', h1: '1. Que la escuche tu móvil',
+    ios: 'En el iPhone: abre el Centro de control, pulsa +, «Añadir un control» y elige «Reconocer música». Después solo tienes que tocar ese botón. También puedes preguntar a Siri qué canción suena.',
+    android: 'Abre Shazam y deja que escuche. También puedes usar «Buscar una canción» en la app de Google.', open: 'Abrir Shazam', h2: '2. Escúchala aquí', hint: 'Escribe o pega el título que te haya salido.', ph: 'Título y artista', go: 'Escuchar',
+    tabs: { home: 'Inicio', radio: 'Radio', tv: 'TV', series: 'Series', podcasts: 'Podcasts', library: 'Mi música' } },
+  en: { btn: '🎤 Identify', title: '🎤 Identify a song', h1: '1. Let your phone listen',
+    ios: 'On iPhone: open Control Center, tap +, “Add a Control” and choose “Recognize Music”. Then just tap that button. You can also ask Siri what song is playing.',
+    android: 'Open Shazam and let it listen. You can also use “Search a song” in the Google app.', open: 'Open Shazam', h2: '2. Play it here', hint: 'Type or paste the title you got.', ph: 'Title and artist', go: 'Play',
+    tabs: { home: 'Home', radio: 'Radio', tv: 'TV', series: 'Series', podcasts: 'Podcasts', library: 'My music' } },
+  ru: { btn: '🎤 Узнать', title: '🎤 Распознать песню', h1: '1. Пусть телефон послушает',
+    ios: 'На iPhone: откройте Пункт управления, нажмите +, «Добавить элемент управления» и выберите «Распознавание музыки». Затем просто нажимайте эту кнопку. Можно также спросить Siri, какая песня играет.',
+    android: 'Откройте Shazam и дайте ему послушать. Можно также использовать поиск песни в приложении Google.', open: 'Открыть Shazam', h2: '2. Слушайте здесь', hint: 'Введите или вставьте название.', ph: 'Название и исполнитель', go: 'Слушать',
+    tabs: { home: 'Главная', radio: 'Радио', tv: 'ТВ', series: 'Сериалы', podcasts: 'Подкасты', library: 'Музыка' } },
+};
+function renderRecognize() {
+  ++viewToken;
+  const r = RECO[appLang()];
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const href = ios ? 'https://apps.apple.com/app/id284993459' : 'https://play.google.com/store/apps/details?id=com.shazam.android';
+  const input = el('input', { type: 'search', placeholder: r.ph, 'aria-label': r.ph, maxlength: 100 });
+  const form = el('form', { class: 'searchbar', role: 'search', onsubmit: (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) { input.focus(); return; }
+    pushRecent(q);
+    state.search = { q, source: 'auto', data: null };
+    location.hash = '#/';
+  } }, el('div', { class: 'sbox' }, input), el('button', { class: 'btn primary', type: 'submit' }, r.go));
+  $('#main').replaceChildren(el('h1', {}, r.title),
+    el('section', { class: 'rec-step' }, el('h2', {}, r.h1), el('p', {}, ios ? r.ios : r.android), extLink(href, r.open, 'btn primary')),
+    el('section', { class: 'rec-step' }, el('h2', {}, r.h2), el('p', {}, r.hint), form));
+}
+
 function renderRoute() {
   renderSidebar();
   const r = routeName();
   if (r === 'library') renderLibrary();
   else if (r === 'history') renderHistory();
   else if (r === 'tv') renderTV();
+  else if (r === 'reconocer') renderRecognize();
   else if (r === 'series') renderSeries();
   else if (r === 'playlist') renderPlaylist();
   else if (r === 'settings') renderSettings();

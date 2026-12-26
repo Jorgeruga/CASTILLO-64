@@ -27,8 +27,10 @@
         <a href="#/series" data-route="series">Series coreanas</a>
         <a href="#/library" data-route="library">Tus favoritos</a>
         <a href="#/history" data-route="history">Historial</a>
+        <a href="#/reconocer" data-route="reconocer">🎤 Reconocer</a>
         <a href="#/settings" data-route="settings">⚙ Ajustes</a>
       </nav>
+      <div class="subnav"><a href="#/library" data-route="library">Tus favoritos</a><a href="#/history" data-route="history">Historial</a></div>
       <div class="side-head">
         <span>Tus playlists</span>
         <span class="side-btns">
@@ -88,6 +90,15 @@
       <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volumen">
     </div>
   </footer>
+
+  <nav class="tabbar" aria-label="Secciones">
+    <a href="#/" data-route="home"><span aria-hidden="true">🏠</span><b>Inicio</b></a>
+    <a href="#/radio" data-route="radio"><span aria-hidden="true">📻</span><b>Radio</b></a>
+    <a href="#/tv" data-route="tv"><span aria-hidden="true">📺</span><b>TV</b></a>
+    <a href="#/series" data-route="series"><span aria-hidden="true">🎬</span><b>Series</b></a>
+    <a href="#/podcasts" data-route="podcasts"><span aria-hidden="true">🎙️</span><b>Podcasts</b></a>
+    <a href="#/library" data-route="library"><span aria-hidden="true">❤️</span><b>Mi música</b></a>
+  </nav>
 
   <div id="modal-root"></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
