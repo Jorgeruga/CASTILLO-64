@@ -42,7 +42,7 @@ const TV_COUNTRIES = [
   ['LVA', 'Letonia', 56.9, 25, [['LSM', 'https://www.lsm.lv/']]],
   ['LTU', 'Lituania', 55.3, 24, [['LRT', 'https://www.lrt.lt/']]],
   ['MDA', 'Moldavia', 47.2, 28.5, [['Moldova 1', 'https://trm.md/']]],
-  ['UKR', 'Ucrania', 49, 32, [['Suspilne', 'https://suspilne.media/'], ['FreeДом (en ruso)', yt('FreedomUAtv')]]],
+  ['UKR', 'Ucrania', 49, 32, [['Suspilne Novyny (directo)', yt('suspilnenews') + '/streams'], ['FREEДОМ (en ruso, directo)', yt('FREEDOM_LIVE') + '/streams'], ['Suspilne (web)', 'https://suspilne.media/']]],
   ['BLR', 'Bielorrusia', 53.5, 28, [['Belsat (independiente)', 'https://belsat.eu/']]],
   ['RUS', 'Rusia', 56, 38, [['TV Rain · Dozhd (independiente)', 'https://tvrain.tv/'], ['Current Time (en ruso)', 'https://www.currenttime.tv/'], ['DW en ruso', 'https://www.dw.com/ru/']]],
   ['GEO', 'Georgia', 42, 43.5, [['GPB 1TV', 'https://1tv.ge/']]],
