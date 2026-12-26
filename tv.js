@@ -161,7 +161,7 @@ function makeGlobe(canvas, onPick) {
     }
     // Nombres al ampliar
     if (G.zoom >= 2.2) {
-      ctx.font = '700 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#000a'; ctx.fillStyle = '#fff';
+      ctx.font = '700 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000a'; ctx.fillStyle = '#fff';
       const used = [];
       for (const [id, name, lat, lon] of TV_COUNTRIES) {
         const [x, y, front] = project(lon, lat);
